@@ -55,7 +55,7 @@ def build_niches(coords: np.ndarray, n_neighbors: int) -> np.ndarray:
     """Normalized relative offsets of each cell's ``n_neighbors`` nearest cells (equation (1)).
 
     Offsets are divided by the median nearest-neighbour distance :math:`d_{nn}` of the section. The factor
-    :math:`\\sqrt{k/\\pi}` is applied by the encoder (:attr:`GeometryEncoder.offset_scale`).
+    :math:`\\sqrt{k/\\pi}` is applied by the encoder (``GeometryEncoder.offset_scale``).
 
     Parameters
     ----------

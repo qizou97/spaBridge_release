@@ -142,7 +142,9 @@ def _autocast(config: TranslationConfig, device: torch.device) -> contextlib.Abs
 
 def _loader(niches: np.ndarray, measured: np.ndarray, batch_size: int) -> DataLoader:
     # A final batch of one cell would break batch normalization in training mode; it is dropped.
-    return DataLoader(TensorDataset(torch.as_tensor(niches), torch.as_tensor(measured)), batch_size=batch_size,
+    tensors = (torch.as_tensor(np.asarray(niches, dtype=np.float32)),
+               torch.as_tensor(np.asarray(measured, dtype=np.float32)))
+    return DataLoader(TensorDataset(*tensors), batch_size=batch_size,
                       shuffle=True, drop_last=len(measured) % batch_size == 1)
 
 
@@ -151,7 +153,7 @@ def fit_geometry_translator(model: GeometryTranslator, niches: dict[str, np.ndar
     """Train ``model`` with Adam; each step draws one batch of cells from each section.
 
     Each epoch covers the smaller section once. Batch order follows the global torch generator; seed it
-    (see :func:`seeded`) before building the model for reproducible results.
+    (see ``spabridge.translation.seeded``) before building the model for reproducible results.
     """
     config = model.config
     model.to(device)

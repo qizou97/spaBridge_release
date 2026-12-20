@@ -377,8 +377,9 @@ class SpaBridge:
         out.var["measured"] = out.var_names.isin(sections.features[section])
         out.obsm[self.spatial_key] = np.asarray(source.obsm[self.spatial_key])[rows].copy()
         out.obsm["X_spabridge"] = result.embedding[section]
-        for key, array in (("initial_estimate", result.initial_estimate), ("geometry_estimate", result.geometry_estimate)):
-            out.obsm[f"spabridge_{key}"] = pd.DataFrame(array[section], index=out.obs_names, columns=unmeasured)
+        for key in ("initial_estimate", "geometry_estimate"):
+            out.obsm[f"spabridge_{key}"] = pd.DataFrame(getattr(result, key)[section], index=out.obs_names,
+                                                        columns=unmeasured)
         translation = {**asdict(self.translation), "offset_scale": self.translation.resolved_offset_scale}
         out.uns["spabridge"] = {"section": section, "prior_graph": self.kernels_ is not None,
                                 "translation": translation, "pairing": asdict(self.pairing),
@@ -478,7 +479,7 @@ class RNAProteinCompletion(SpaBridge):
         self.protein_genes = protein_genes
 
     def prior_kernels(self, sections: Sections) -> dict[str, np.ndarray] | None:
-        """As :meth:`SpaBridge.prior_kernels`, on the gene graph lifted to genes and proteins if ``protein_genes`` is given."""
+        """As :meth:`SpaBridge.prior_kernels`, with the gene graph lifted to genes and proteins by ``protein_genes``."""
         if self.protein_genes is None:
             return super().prior_kernels(sections)
         edges = protein_feature_edges(read_edges(self.gene_graph), self.protein_genes, sections.features["a"])
