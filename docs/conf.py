@@ -19,7 +19,7 @@ extensions = [
     "sphinx.ext.mathjax",
     "sphinx.ext.viewcode",
 ]
-exclude_patterns = ["_build", "**.ipynb_checkpoints", "tutorials/data"]
+exclude_patterns = ["_build", "requirements.txt", "**.ipynb_checkpoints", "tutorials/data"]
 
 # Notebooks are stored with their outputs and are never executed during the build.
 nb_execution_mode = "off"

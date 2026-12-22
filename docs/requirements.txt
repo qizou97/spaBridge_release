@@ -1,0 +1,3 @@
+# CPU build of PyTorch, installed before the package so that the documentation build does not download CUDA libraries.
+--index-url https://download.pytorch.org/whl/cpu
+torch
