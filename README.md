@@ -125,4 +125,4 @@ spaBridge is described in a manuscript in preparation. Citation details will be 
 
 ## License
 
-spaBridge is released under the [MIT license](LICENSE).
+spaBridge is released under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE).
