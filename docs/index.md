@@ -8,7 +8,7 @@ spaBridge reconstructs unmeasured molecular features across two adjacent spatial
 :align: center
 ```
 
-The method has three steps (panels b–d):
+The method has three steps:
 
 1. **Geometry-guided translation.** A shared encoder embeds the local cellular geometry of each cell, the positions of its nearest cells. Section-specific decoders map the embeddings to each section's measured features, and cross-section translators trained on the decoded estimates give initial estimates of the unmeasured features.
 2. **Cell pairing.** Unbalanced entropic optimal transport pairs each cell with candidate partners of the other section in the common molecular space. A gene–gene prior graph, such as STRING, can inform the comparison.
