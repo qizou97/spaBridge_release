@@ -65,6 +65,8 @@ Each completed section keeps its cells, annotations and coordinates.
 
 ## Tutorials
 
+The tutorials and the full documentation are at <https://spabridge.readthedocs.io/en/latest>.
+
 - [Quick start on simulated sections (CPU)](docs/tutorials/01_quickstart.ipynb)
 - [Complementary gene panels in breast cancer sections](docs/tutorials/02_breast_cancer.ipynb)
 - [Customizing a pipeline step](docs/tutorials/03_customization.ipynb)
