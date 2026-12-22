@@ -104,6 +104,10 @@ model = CountsInput(layer="counts")
 
 The [customization guide](docs/customization.md) documents what each step receives and returns.
 
+## Panel splits
+
+[`panel_splits/`](panel_splits/README.md) holds the gene panels of every benchmark in the manuscript, with the settings of each dataset, so that the same reconstructions can be run with the package.
+
 ## Tests
 
 ```bash
